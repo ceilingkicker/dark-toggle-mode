@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+      <main>
+        <h1>Dark Mode Demo</h1>
+        <button id="darkModeToggle">Toggle Theme</button>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris eu ultrices libero. Nunc auctor ipsum quis congue consequat. Curabitur interdum orci ut eros commodo lobortis. Nunc porttitor, dolor in facilisis molestie, ante velit blandit ipsum, vulputate viverra dolor diam vitae orci. Proin vitae ipsum quis dui efficitur porttitor facilisis ut neque. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Praesent molestie congue accumsan. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec venenatis eros sem, ac feugiat ligula imperdiet eget. Duis turpis ipsum, dictum vitae facilisis ac, semper maximus purus.</p>
+        
+      </main>
+
+      <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        
+        const savedMode = localStorage.getItem('dark-mode');
+        if (savedMode === 'enabled') {
+          body.classList.add('dark-mode');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+          body.classList.toggle('dark-mode')
+
+          if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('dark-mode', 'enabled') 
+          } else {
+            localStorage.setItem('dark-mode', 'disabled');
+            }
+        });
+      </script>
+      
+    </body>
+</html>
